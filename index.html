@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>∫ √(tan x) dx — সুন্দর সমাধান</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bangla:wght@400;700&family=Nunito:wght@300;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f0f4ff;
+      --card:#ffffff;
+      --accent:#0b74de;
+      --accent-light:#4cc3ff;
+      --muted:#6b7280;
+      --green:#138f6b;
+      --step1:#e0f7ff;
+      --step2:#fffbe0;
+      --step3:#e6ffe6;
+      --step4:#ffe6f0;
+      --final-bg:linear-gradient(90deg,#e0fff5,#f0fff5);
+    }
+    *{box-sizing:border-box;}
+    body{margin:0;font-family:'Noto Sans Bangla','Nunito',system-ui,sans-serif;background:var(--bg);color:#111;line-height:1.6;}
+    .wrap{max-width:980px;margin:36px auto;padding:28px;}
+    header{display:flex;gap:16px;align-items:center;margin-bottom:24px;}
+    .logo{width:72px;height:72px;border-radius:16px;background:linear-gradient(135deg,var(--accent),var(--accent-light));display:flex;align-items:center;justify-content:center;color:white;font-weight:800;font-size:28px;box-shadow:0 8px 20px rgba(11,116,222,0.2);}
+    h1{font-family:'Nunito';margin:0;font-size:22px;}
+    p.lead{margin:4px 0 0;color:var(--muted);}
+    .card{background:var(--card);border-radius:18px;padding:28px;margin-top:20px;box-shadow:0 12px 35px rgba(11,22,50,0.08);transition:0.3s;}
+    .card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(11,22,50,0.12);}
+    .problem{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;}
+    .math-box{flex:1;min-width:240px;padding:20px;border-radius:14px;background:linear-gradient(180deg,#ffffff,#f6f9ff);border:1px solid rgba(11,116,222,0.08);}
+    .math-box h2{margin:0 0 8px;font-size:16px;color:var(--accent);}
+    .math{font-family:'Nunito';font-size:28px;font-weight:700;color:#0d1b3a;}
+    .controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+    button{background:var(--accent);color:white;padding:10px 14px;border-radius:12px;border:0;font-weight:700;cursor:pointer;transition:0.3s;}
+    button:hover{background:var(--accent-light);}
+    button.ghost{background:transparent;color:var(--accent);border:2px solid rgba(11,116,222,0.2);}
+    button.ghost:hover{background:var(--accent-light);color:white;border-color:var(--accent-light);}
+    .steps{margin-top:20px;}
+    .step{padding:16px;border-left:6px solid var(--glass);margin-bottom:14px;border-radius:10px;transition:0.3s;}
+    .step h3{margin:0 0 8px;font-size:16px;color:#0b3a66;padding:6px 12px;border-radius:8px;}
+    .step pre{margin:0;background:transparent;padding:0;font-family: 'Noto Sans Bangla', monospace;white-space:pre-wrap;font-size:15px;}
+    .step.step1 h3{background:var(--step1);}
+    .step.step2 h3{background:var(--step2);}
+    .step.step3 h3{background:var(--step3);}
+    .step.step4 h3{background:var(--step4);}
+    .final{margin-top:18px;padding:18px;border-radius:14px;background:var(--final-bg);border:1px solid rgba(11,116,222,0.08);}
+    .final .title{font-weight:800;color:var(--green);font-size:17px;}
+    .final .box{margin-top:12px;padding:14px;border-radius:10px;background:white;border:1px dashed rgba(11,116,222,0.08);font-weight:700;font-size:16px;}
+    footer{margin-top:22px;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px;flex-wrap:wrap;gap:6px;}
+    @media (max-width:720px){.wrap{padding:16px}.math{font-size:22px}.logo{width:56px;height:56px;font-size:24px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">∫</div>
+      <div>
+        <h1>সমাকলন — ∫ √(tan x) dx</h1>
+        
+      </div>
+    </header>
+
+    <div class="card">
+      <div class="problem">
+        <div class="math-box">
+          <h2>প্রশ্ন</h2>
+          <div class="math">∫ √(tan x) dx</div>
+          <div style="margin-top:10px;color:var(--muted)">সমাধান দেখতে নিচের বাটন ব্যবহার করুন —</div>
+        </div>
+        <div style="width:200px;display:flex;flex-direction:column;gap:10px">
+          <div class="controls">
+            <button id="toggleSteps">ধাপ দেখাও / লুকাও</button>
+          </div>
+          <button id="printBtn" class="ghost">প্রিন্ট / সেভ PDF</button>
+          <button id="copyBtn" class="ghost">কপি করে নাও</button>
+        </div>
+      </div>
+
+      <div class="steps" id="steps" style="display:none">
+        <div class="step step1">
+          <h3>১) উপস্থান (Substitution)</h3>
+          <pre>
+t = √(tan x)   ⇒   tan x = t²
+sec²x dx = 2 t dt
+dx = 2t / (1 + t⁴) dt
+          </pre>
+        </div>
+        <div class="step step2">
+          <h3>২) ইন্টিগ্র্যান্ড পরিবর্তন</h3>
+          <pre>
+∫ √(tan x) dx = ∫ t dx
+              = ∫ t * (2t / (1+t⁴)) dt
+              = ∫ (2 t² / (1 + t⁴)) dt
+          </pre>
+        </div>
+        <div class="step step3">
+          <h3>৩) ডেনোমিনেটর ভগ্নগুণফল</h3>
+          <pre>
+1 + t⁴ = (t² + √2 t + 1)(t² - √2 t + 1)
+Partial fraction decomposition ব্যবহার করুন
+          </pre>
+        </div>
+        <div class="step step4">
+          <h3>৪) অংশভাগ (Partial fractions) ও ইন্টিগ্রেশন</h3>
+          <pre>
+2 t² / (1+t⁴) = - (√2/2) t / (t² + √2 t +1)
+                 + (√2/2) t / (t² - √2 t +1)
+প্রতিটি অংশ আলাদাভাবে ইন্টিগ্রেট করুন
+          </pre>
+        </div>
+      </div>
+
+      <div class="final">
+        <div class="title">চূড়ান্ত উত্তর (boxed)</div>
+        <div class="box" id="finalBox">
+∫ √(tan x) dx = (1/(2√2)) ln((t² - √2 t +1)/(t² + √2 t +1))
++ (√2/2) arctan((√2 t)/(1 - t²)) + C , t = √(tan x)
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const steps = document.getElementById('steps');
+    document.getElementById('toggleSteps').addEventListener('click', ()=>{
+      steps.style.display = steps.style.display === 'none' ? 'block' : 'none';
+    });
+    document.getElementById('printBtn').addEventListener('click', ()=>{
+      window.print();
+    });
+    document.getElementById('copyBtn').addEventListener('click', async ()=>{
+      const text = `Integral: ∫ √(tan x) dx
+
+Final: (1/(2√2)) ln((t² - √2 t +1)/(t² + √2 t +1)) + (√2/2) arctan((√2 t)/(1 - t²)) + C
+where t = √(tan x)`;
+      try{ await navigator.clipboard.writeText(text); alert('সমাধান কপি করা হয়েছে।'); }
+      catch(e){ alert('কপি করা সম্ভব হয়নি — ব্রাউজারের অনুমতি দিন।'); }
+    });
+  </script>
+</body>
+</html>
